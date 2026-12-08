@@ -8353,7 +8353,6 @@ window.rejectContent = rejectContent;
 window.replyNotif = replyNotif;
 window.resolveNotif = resolveNotif;
 window.saveGeneralSettings = saveGeneralSettings;
-window.sendLiveChat = sendLiveChat;
 window.testIntegration = testIntegration;
 window.toggleIntegration = toggleIntegration;
 window.toggleSetting = toggleSetting;

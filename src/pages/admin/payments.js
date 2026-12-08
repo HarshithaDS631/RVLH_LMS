@@ -670,36 +670,7 @@ window.enrollInCourse = async function(courseId, courseTitle) {
 };
 
 
-// ════════════════════════════════════════════════════
-// EXPORT ES MODULE FUNCTIONS TO WINDOW FOR INLINE ONCLICK
-// ════════════════════════════════════════════════════
-window.loadPage = loadPage;
-window.doLogin = doLogin;
-window.doLogout = doLogout;
-window.goBack = goBack;
-window.openCourseDetail = openCourseDetail;
-window.startMockQuiz = startMockQuiz;
-window.submitDoubt = submitDoubt;
-window.openLiveClassModal = openLiveClassModal;
-window.openVideoWithNotes = openVideoWithNotes;
-window.openMaterialPreview = openMaterialPreview;
-window.openFeedbackForm = openFeedbackForm;
-window.rateStar = rateStar;
-window.openLeaveRequest = openLeaveRequest;
-window.openEnhancedDoubtDetail = openEnhancedDoubtDetail;
-window.openStudentProfile = openStudentProfile;
-window.openQuizAnalytics = openQuizAnalytics;
-window.togglePw = togglePw;
-window.submitFacultyUpload = submitFacultyUpload;
-window.openModal = openModal;
-window.closeModal = closeModal;
-window.openResolveDoubt = openResolveDoubt;
-window.openEnrollmentApproval = openEnrollmentApproval;
-window.openPaymentDetail = openPaymentDetail;
-window.exportPayments = exportPayments;
-window.openAnnouncementDetail = openAnnouncementDetail;
-window.openEditProfile = openEditProfile;
-window.openFeeReceipt = openFeeReceipt;
+// Global helper exports are handled in main.js
 window.viewLectureNotes = function(title) {
   var notesContent = '';
   if (title.indexOf('Gauss') !== -1 || title.indexOf('Electrostatics') !== -1) {
@@ -1092,73 +1063,7 @@ window.downloadTestMetricCSV = function(key) {
   toast('Report downloaded successfully!', '⬇');
 };
 
-window.openTestSolution = openTestSolution;
-window.submitAddStudent = submitAddStudent;
-window.submitAddFaculty = submitAddFaculty;
-window.submitCreateCourse = submitCreateCourse;
-window.initApp = initApp;
-window.buildSidebar = buildSidebar;
-window.toast = toast;
-window.openFacultyClassModal = openFacultyClassModal;
-window.openBatchDetail = openBatchDetail;
-window.openScheduleClassModal = openScheduleClassModal;
-window.openCreateTestModal = openCreateTestModal;
-window.openTestResultsModal = openTestResultsModal;
-window.openSendFeedback = openSendFeedback;
-window.openAddStudentModal = openAddStudentModal;
-window.openAddFacultyModal = openAddFacultyModal;
-window.saveAdminProfile = saveAdminProfile;
-window.changeAdminPassword = changeAdminPassword;
-window.saveFacultyProfile = saveFacultyProfile;
-window.changeFacultyPassword = changeFacultyPassword;
-window.saveStudentProfile = saveStudentProfile;
-window.changeStudentPassword = changeStudentPassword;
-window.apPwStrength = apPwStrength;
-window.apPwMatch = apPwMatch;
-window.openVideoPlayer = openVideoPlayer;
-window.downloadMaterial = downloadMaterial;
-window.exportQuizResults = exportQuizResults;
-
-window.downloadMaterialFile = downloadMaterialFile;
-window.exportFacultyReport = exportFacultyReport;
-window.exportTestResults = exportTestResults;
-window.exportEnrollmentDetails = exportEnrollmentDetails;
-window.downloadPurchaseActivityReceipt = downloadPurchaseActivityReceipt;
-window.downloadStudentFeeReceipt = downloadStudentFeeReceipt;
-window.downloadGenericFeeReceipt = downloadGenericFeeReceipt;
-
-window.saveAnnouncement = saveAnnouncement;
-window.editAnnouncementDraft = editAnnouncementDraft;
-window.viewFacultyAnalyticsDetail = viewFacultyAnalyticsDetail;
-window.downloadFacultyAnalyticsCSV = downloadFacultyAnalyticsCSV;
-
-window.approveContent = approveContent;
-window.askAIDoubt = askAIDoubt;
-window.confirmReject = confirmReject;
-window.downloadFullAttendance = downloadFullAttendance;
-window.downloadBatchAttendance = downloadBatchAttendance;
-window.exportNotifications = exportNotifications;
-window.exportReport = exportReport;
-window.exportRevenueCSV = exportRevenueCSV;
-window.exportStudentList = exportStudentList;
-window.forwardNotif = forwardNotif;
-window.itab = itab;
-window.markAllRead = markAllRead;
-window.openApprovalDetail = openApprovalDetail;
-window.openCourseEnrollDetail = openCourseEnrollDetail;
-window.openPayModal = openPayModal;
-window.openReport = openReport;
-window.publishAnnouncement = publishAnnouncement;
-window.rejectContent = rejectContent;
-window.replyNotif = replyNotif;
-window.resolveNotif = resolveNotif;
-window.saveGeneralSettings = saveGeneralSettings;
-window.sendLiveChat = sendLiveChat;
-window.testIntegration = testIntegration;
-window.toggleIntegration = toggleIntegration;
-window.toggleSetting = toggleSetting;
-window.viewQuestionPaper = viewQuestionPaper;
-window.toggleFieldPw = toggleFieldPw;
+// Global helper exports are handled in main.js
 
 window.submitDoubtResolution = async function(doubtId) {
   var textarea = document.getElementById('doubt-resolve-textarea');

@@ -15,8 +15,13 @@ app.use(cors());
 app.use(express.json());
 
 // Initialize Database & Seed Data
-connectDB(MONGO_URI).then(() => {
-  seedData();
+const initPromise = connectDB(MONGO_URI)
+  .then(() => seedData())
+  .catch((err) => console.error('Initialization error:', err));
+
+app.use(async (req, res, next) => {
+  await initPromise;
+  next();
 });
 
 // Import Route Modules

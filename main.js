@@ -279,6 +279,29 @@ function hideErr() {
   if (el) el.style.display = 'none';
 }
 
+function updateRoleDemoCred(role) {
+  var titleEl = document.getElementById('cred-title');
+  var cardEl  = document.getElementById('cred-role-card');
+  var meta = {
+    student: { label: 'Student', color: 'var(--student)', id: EM.student, pass: 'student123' },
+    faculty: { label: 'Faculty', color: 'var(--faculty)', id: EM.faculty, pass: 'faculty123' },
+    admin:   { label: 'Admin',   color: 'var(--admin)',   id: EM.admin,   pass: 'admin123'   }
+  };
+  var info = role ? meta[role] : null;
+  if (!info) {
+    if (titleEl) titleEl.textContent = 'Demo Credentials';
+    if (cardEl) cardEl.innerHTML = 'Select a role above (Student, Faculty, or Admin) to view its demo credentials.';
+    return;
+  }
+  if (titleEl) titleEl.textContent = info.label + ' Demo Credentials';
+  if (cardEl) {
+    cardEl.innerHTML = ''
+      + '<div style="color:' + info.color + ';font-weight:700;margin-bottom:6px">' + info.label + '</div>'
+      + '<div style="color:var(--muted);margin-bottom:3px">ID: <span style="color:var(--text);font-weight:500">' + info.id + '</span></div>'
+      + '<div style="color:var(--muted)">Pass: <span style="color:var(--text);font-weight:500">' + info.pass + '</span></div>';
+  }
+}
+
 function selectRole(role) {
   G.role = role;
   var roles = ['student','faculty','admin'];
@@ -293,6 +316,7 @@ function selectRole(role) {
   if (pEl) { pEl.value = passes[role]; pEl.type = 'password'; }
   var tb = document.getElementById('btn-toggle-pw');
   if (tb) tb.textContent = 'Show';
+  updateRoleDemoCred(role);
   hideErr();
 }
 
@@ -353,6 +377,8 @@ function doLogout() {
   PAGE_HISTORY = [];
   token = null;
   localStorage.removeItem('lms_token');
+  var mbNav = document.getElementById('mobile-bottom-nav');
+  if (mbNav) mbNav.remove();
   var ap = document.getElementById('app-shell');
   var ls = document.getElementById('login-screen');
   if (ap) ap.style.display = 'none';
@@ -366,6 +392,7 @@ function doLogout() {
     var card = document.getElementById('rc-' + roles[i]);
     if (card) card.classList.remove('active');
   }
+  updateRoleDemoCred(null);
   hideErr();
 }
 
@@ -423,11 +450,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
 
-  // Populate email spans safely
-  function setTxt(id, val) { var el=document.getElementById(id); if(el) el.textContent=val; }
-  setTxt('st-em', EM.student);
-  setTxt('fa-em', EM.faculty);
-  setTxt('ad-em', EM.admin);
+  updateRoleDemoCred(null);
 
   function on(id, ev, fn) {
     var el = document.getElementById(id);
@@ -438,7 +461,6 @@ document.addEventListener('DOMContentLoaded', function() {
   on('rc-student', 'click', function() { selectRole('student'); });
   on('rc-faculty', 'click', function() { selectRole('faculty'); });
   on('rc-admin',   'click', function() { selectRole('admin');   });
-  on('rc-parent',  'click', function() { selectRole('parent');  });
 
   // Sign in button
   on('btn-signin', 'click', doLogin);
@@ -447,7 +469,6 @@ document.addEventListener('DOMContentLoaded', function() {
   on('demo-student', 'click', function() { quickLogin('student'); });
   on('demo-faculty', 'click', function() { quickLogin('faculty'); });
   on('demo-admin',   'click', function() { quickLogin('admin');   });
-  on('demo-parent',  'click', function() { quickLogin('parent');  });
 
 
   // Password toggle

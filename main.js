@@ -397,10 +397,6 @@ function doLogout() {
     if (card) card.classList.remove('active');
   }
   updateRoleDemoCred(null);
-  var credBody  = document.getElementById('cred-body');
-  var credArrow = document.getElementById('cred-arrow');
-  if (credBody) credBody.style.display = 'none';
-  if (credArrow) credArrow.textContent = 'show';
   hideErr();
 }
 
@@ -442,7 +438,7 @@ function toast(msg, icon) {
 // ════════════════════════════════════════════════════
 // WIRE ALL EVENTS — DOMContentLoaded, no inline onclick
 // ════════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', function() {
+function initLoginAndEvents() {
   // Auto-login with token
   if (token) {
     api('/api/auth/profile')
@@ -515,7 +511,13 @@ document.addEventListener('DOMContentLoaded', function() {
       closeModal(e.target.id);
     }
   });
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initLoginAndEvents);
+} else {
+  initLoginAndEvents();
+}
 
 
 function goBack() {

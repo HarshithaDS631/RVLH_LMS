@@ -1062,10 +1062,10 @@ PAGES['student_dashboard'] = function() {
   var subjects = [{s:'Physics',p:74,c:'#ff2d6b'},{s:'Chemistry',p:82,c:'#00d4c8'},{s:'Maths',p:68,c:'#6c47ff'}];
   var perfHtml = subjects.map(function(s){ return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>'+s.s+'</span><span style="color:'+s.c+';font-weight:700">'+s.p+'%</span></div>'+makeProgress(s.p,s.c)+'</div>'; }).join('');
 
-  var doubts = window.LMS_DOUBTS || [{q:'What is Gauss Law for non-uniform fields?',s:'resolved',t:'2h ago'},{q:'Integration by parts — when to apply?',s:'pending',t:'5h ago'}];
+  var doubts = (window.LMS_DOUBTS && window.LMS_DOUBTS.length) ? window.LMS_DOUBTS : [{q:'What is Gauss Law for non-uniform fields?',s:'resolved',t:'2h ago'},{q:'Integration by parts — when to apply?',s:'pending',t:'5h ago'}];
   var dHtml = doubts.slice(0, 3).map(function(d){ return '<div class="list-item" style="cursor:pointer" onclick="openEnhancedDoubtDetail(\''+d.q.replace(/'/g,"\\'")+'\',\''+d.s+'\',\''+(d.sub || 'Physics')+'\')"><div class="li-icon" style="background:var(--surface2)">💬</div><div class="li-content"><div class="li-title">'+d.q+'</div><div class="li-sub">'+d.t+'</div></div><span class="badge '+(d.s==='resolved'?'badge-green':'badge-yellow')+'">'+d.s+'</span></div>'; }).join('');
 
-  var lb = window.LMS_LEADERBOARD || [{rank:1,name:'Sneha Patel',score:94,tests:32,att:'96%',ch:'—',you:false},{rank:2,name:'Rohan Gupta',score:91,tests:30,att:'92%',ch:'↑1',you:false},{rank:3,name:'Ananya Singh',score:88,tests:31,att:'94%',ch:'↑3',you:false},{rank:4,name:'Arjun Sharma',score:85,tests:29,att:'89%',ch:'↑2',you:true},{rank:5,name:'Priya Joshi',score:83,tests:28,att:'87%',ch:'↓1',you:false}];
+  var lb = (window.LMS_LEADERBOARD && window.LMS_LEADERBOARD.length) ? window.LMS_LEADERBOARD : [{rank:1,name:'Sneha Patel',score:94,tests:32,att:'96%',ch:'—',you:false},{rank:2,name:'Rohan Gupta',score:91,tests:30,att:'92%',ch:'↑1',you:false},{rank:3,name:'Ananya Singh',score:88,tests:31,att:'94%',ch:'↑3',you:false},{rank:4,name:'Arjun Sharma',score:85,tests:29,att:'89%',ch:'↑2',you:true},{rank:5,name:'Priya Joshi',score:83,tests:28,att:'87%',ch:'↓1',you:false}];
   var lbHtml = lb.map(function(s){ var rankCol = s.rank===1?'#fbbf24':s.rank===2?'#aaa':s.rank===3?'#cd7f32':'var(--muted)'; return '<tr style="'+(s.you?'background:rgba(74,222,128,.05)':'')+'" onclick="openStudentProfile(\''+s.name.replace(/'/g,"\\'")+'\','+s.rank+','+s.score+')"><td><div class="lb-rank" style="background:color-mix(in srgb,'+rankCol+' 18%,var(--surface2));color:'+rankCol+'">'+s.rank+'</div></td><td style="font-weight:'+(s.you?700:400)+'">'+s.name+(s.you?' (You)':'')+'</td><td><span style="color:var(--student);font-weight:700">'+s.score+'%</span></td><td>'+s.tests+'</td><td>'+s.att+'</td><td style="color:'+(s.ch.indexOf('↑')>-1?'var(--student)':s.ch.indexOf('↓')>-1?'var(--admin)':'var(--muted)')+'">'+s.ch+'</td></tr>'; }).join('');
 
   // Merged two-column layout matching reference design
@@ -2900,7 +2900,7 @@ PAGES['admin_dashboard'] = function() {
       + '<span class="badge ' + (e.s==='approved'?'badge-green':'badge-yellow') + '">' + e.s + '</span></div>';
   }).join('');
 
-  var fees = window.LMS_FEES || [['JEE Advanced','₹72,000',8],['NEET Batch','₹43,500',5],['Commerce','₹29,500',4]];
+  var fees = (window.LMS_FEES && window.LMS_FEES.length) ? window.LMS_FEES : [['JEE Advanced','₹72,000',8],['NEET Batch','₹43,500',5],['Commerce','₹29,500',4]];
   var feeHtml = fees.map(function(f) {
     return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">'
       + '<div><div style="font-size:13px;font-weight:600">' + f[0] + '</div><div style="font-size:11px;color:var(--muted)">' + f[2] + ' payments</div></div>'

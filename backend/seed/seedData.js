@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const { getMongoStatus } = require('../config/db');
 const {
   genId, users, courses, videos, liveClasses, doubts, materials,
-  announcements, quizResults, payments
+  announcements, fees, attendance, leaderboard, quizResults, payments
 } = require('../data/store');
 
 const AdminActivity = require('../models/AdminActivity');
@@ -37,6 +37,9 @@ async function seedData() {
   doubts.length = 0;
   materials.length = 0;
   announcements.length = 0;
+  fees.length = 0;
+  attendance.length = 0;
+  leaderboard.length = 0;
   quizResults.length = 0;
   payments.length = 0;
 
@@ -211,13 +214,51 @@ async function seedData() {
     ], ai: true },
     { _id: genId(), q: 'Integration by parts — when to apply?', s: 'pending', t: '5 hours ago', sub: 'Maths', student: 'Arjun Sharma', replies: [
       { sender: 'Arjun Sharma', text: 'Integration by parts — when to apply?', time: '5 hours ago' }
+    ], ai: false },
+    { _id: genId(), q: 'Why is SN1 faster in polar protic solvents?', s: 'pending', t: '1 day ago', sub: 'Chemistry', student: 'Sneha Patel', replies: [
+      { sender: 'Sneha Patel', text: 'Why is SN1 faster in polar protic solvents?', time: '1 day ago' }
+    ], ai: false },
+    { _id: genId(), q: 'Difference between mitosis and meiosis prophase I?', s: 'resolved', t: '1 day ago', sub: 'Biology', student: 'Kavya Reddy', replies: [
+      { sender: 'Kavya Reddy', text: 'Difference between mitosis and meiosis prophase I?', time: '1 day ago' },
+      { sender: 'Dr. Kavya R.', text: 'Prophase I in meiosis has 5 substages (Leptotene to Diakinesis) with synapsis and crossing over, which do not occur in mitosis.', time: '20 hours ago' }
+    ], ai: true },
+    { _id: genId(), q: 'How to calculate Goodwill by Super Profit method?', s: 'pending', t: '2 days ago', sub: 'Accountancy', student: 'Aman Joshi', replies: [
+      { sender: 'Aman Joshi', text: 'How to calculate Goodwill by Super Profit method?', time: '2 days ago' }
     ], ai: false }
   );
 
   // 7. Seed Announcements
   announcements.push(
     { _id: genId(), title: 'JEE Advanced Mock Test schedule released', body: 'The mock test series starts on March 25. Attendance is mandatory for all enrolled students.', cat: 'Important', date: 'Today, 10:00 AM', urgent: true, target: 'student' },
-    { _id: genId(), title: 'Weekly doubt resolution sessions schedule', body: 'Doubt sessions will happen every Wednesday and Friday from 4 PM to 6 PM online.', cat: 'Academic', date: 'Yesterday', urgent: false, target: 'faculty' }
+    { _id: genId(), title: 'Weekly doubt resolution sessions schedule', body: 'Doubt sessions will happen every Wednesday and Friday from 4 PM to 6 PM online.', cat: 'Academic', date: 'Yesterday', urgent: false, target: 'faculty' },
+    { _id: genId(), title: 'NEET & Commerce Term-2 Fee Window Open', body: 'Students can pay Term-2 fees online via UPI, Card, or Cheque Drop Box before March 31.', cat: 'Billing', date: '2 days ago', urgent: false, target: 'all' },
+    { _id: genId(), title: 'Faculty Mid-Term Marks Upload Deadline', body: 'All faculty members are requested to finalize Mid-Term evaluation sheets by Friday 5 PM.', cat: 'Admin', date: '3 days ago', urgent: true, target: 'faculty' }
+  );
+
+  // 7b. Seed Fees Summary, Attendance & Leaderboard
+  fees.push(
+    ['JEE Advanced', '₹72,000', 8],
+    ['NEET Batch', '₹43,500', 5],
+    ['Commerce', '₹29,500', 4]
+  );
+
+  attendance.push(
+    { _id: genId(), date: '2026-03-12', status: 'Present', sub: 'Physics', topic: 'Electrostatics: Gauss Law' },
+    { _id: genId(), date: '2026-03-11', status: 'Present', sub: 'Chemistry', topic: 'Organic IUPAC Naming' },
+    { _id: genId(), date: '2026-03-10', status: 'Absent', sub: 'Mathematics', topic: 'Integration by Parts' },
+    { _id: genId(), date: '2026-03-09', status: 'Present', sub: 'Biology', topic: 'Cell Structure' },
+    { _id: genId(), date: '2026-03-08', status: 'Leave', sub: 'Physics', topic: 'Capacitors & Dielectrics' }
+  );
+
+  leaderboard.push(
+    { _id: genId(), rank: 1, name: 'Sneha Patel', score: 94, tests: 32, att: '96%', ch: '—', you: false },
+    { _id: genId(), rank: 2, name: 'Rohan Gupta', score: 91, tests: 30, att: '92%', ch: '↑1', you: false },
+    { _id: genId(), rank: 3, name: 'Ananya Singh', score: 88, tests: 31, att: '94%', ch: '↑3', you: false },
+    { _id: genId(), rank: 4, name: 'Arjun Sharma', score: 85, tests: 29, att: '89%', ch: '↑2', you: true },
+    { _id: genId(), rank: 5, name: 'Priya Joshi', score: 83, tests: 28, att: '87%', ch: '↓1', you: false },
+    { _id: genId(), rank: 6, name: 'Karthik R.', score: 81, tests: 27, att: '85%', ch: '↑1', you: false },
+    { _id: genId(), rank: 7, name: 'Meera Shah', score: 79, tests: 26, att: '83%', ch: '—', you: false },
+    { _id: genId(), rank: 8, name: 'Dev Verma', score: 77, tests: 25, att: '81%', ch: '↓2', you: false }
   );
 
   // 8. Seed Quiz Results

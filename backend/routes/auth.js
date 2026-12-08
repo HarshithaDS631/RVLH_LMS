@@ -6,7 +6,10 @@ const { protect, generateToken } = require('../middleware/auth');
 
 // Auth Login
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
+  if (!email || !password) {
+    return res.status(400).json({ message: 'Email and password are required' });
+  }
   try {
     let emailOrPhone = email.trim().toLowerCase();
     
@@ -38,7 +41,10 @@ router.post('/login', async (req, res) => {
 
 // Auth Register
 router.post('/register', async (req, res) => {
-  const { name, email, phone, password, role } = req.body;
+  const { name, email, phone, password, role } = req.body || {};
+  if (!name || !email || !password) {
+    return res.status(400).json({ message: 'Name, email, and password are required' });
+  }
   try {
     if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
       return res.status(400).json({ message: 'User already exists' });
@@ -163,12 +169,14 @@ router.put('/users/:id/status', protect, (req, res) => {
   if (req.user.role !== 'admin') return res.status(403).json({ message: 'Admin only' });
   const user = users.find(u => u._id === req.params.id);
   if (!user) return res.status(404).json({ message: 'User not found' });
-  if (req.body.st !== undefined) {
+  if (req.body && req.body.st !== undefined) {
     user.st = req.body.st;
   } else {
     user.st = user.st === 'active' ? 'warning' : 'active';
   }
-  res.json(user);
+  const profile = { ...user };
+  delete profile.password;
+  res.json(profile);
 });
 
 router.delete('/users/:id', protect, (req, res) => {

@@ -317,6 +317,10 @@ function selectRole(role) {
   var tb = document.getElementById('btn-toggle-pw');
   if (tb) tb.textContent = 'Show';
   updateRoleDemoCred(role);
+  var credBody  = document.getElementById('cred-body');
+  var credArrow = document.getElementById('cred-arrow');
+  if (credBody) credBody.style.display = 'block';
+  if (credArrow) credArrow.textContent = 'hide';
   hideErr();
 }
 
@@ -393,6 +397,10 @@ function doLogout() {
     if (card) card.classList.remove('active');
   }
   updateRoleDemoCred(null);
+  var credBody  = document.getElementById('cred-body');
+  var credArrow = document.getElementById('cred-arrow');
+  if (credBody) credBody.style.display = 'none';
+  if (credArrow) credArrow.textContent = 'show';
   hideErr();
 }
 

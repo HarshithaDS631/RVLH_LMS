@@ -20,12 +20,34 @@ window.renderMobileBottomNav = function() {
   var existing = document.getElementById('mobile-bottom-nav');
   if (existing) existing.remove();
 
+  var itemsByRole = {
+    student: [
+      { id: 'dashboard', icon: '🏠', label: 'Home' },
+      { id: 'courses',   icon: '📚', label: 'Courses' },
+      { id: 'videos',    icon: '📹', label: 'Videos' },
+      { id: 'doubts',    icon: '💬', label: 'Doubts' },
+      { id: 'fees',      icon: '💳', label: 'Fees' }
+    ],
+    faculty: [
+      { id: 'dashboard', icon: '🏠', label: 'Home' },
+      { id: 'batches',   icon: '👥', label: 'Batches' },
+      { id: 'content',   icon: '🎬', label: 'Content' },
+      { id: 'doubts',    icon: '💬', label: 'Doubts' },
+      { id: 'tests',     icon: '📝', label: 'Tests' }
+    ],
+    admin: [
+      { id: 'dashboard', icon: '🏠', label: 'Home' },
+      { id: 'courses',   icon: '🏗️', label: 'Courses' },
+      { id: 'media',     icon: '🎬', label: 'Media' },
+      { id: 'users',     icon: '👥', label: 'Users' },
+      { id: 'fees',      icon: '💳', label: 'Fees' }
+    ]
+  };
+  var items = itemsByRole[G.role] || itemsByRole.student;
   var navHtml = '<div id="mobile-bottom-nav" class="mobile-bottom-nav">'
-    + '<button class="mobile-nav-btn ' + (G.page === 'dashboard' ? 'active' : '') + '" onclick="loadPage(\'dashboard\')"><span class="mobile-nav-icon">🏠</span><span>Home</span></button>'
-    + '<button class="mobile-nav-btn ' + (G.page === 'courses' ? 'active' : '') + '" onclick="loadPage(\'courses\')"><span class="mobile-nav-icon">📚</span><span>Courses</span></button>'
-    + '<button class="mobile-nav-btn ' + (G.page === 'videos' ? 'active' : '') + '" onclick="loadPage(\'videos\')"><span class="mobile-nav-icon">📹</span><span>Videos</span></button>'
-    + '<button class="mobile-nav-btn ' + (G.page === 'doubts' ? 'active' : '') + '" onclick="loadPage(\'doubts\')"><span class="mobile-nav-icon">💬</span><span>Doubts</span></button>'
-    + '<button class="mobile-nav-btn ' + (G.page === 'fees' ? 'active' : '') + '" onclick="loadPage(\'fees\')"><span class="mobile-nav-icon">💳</span><span>Fees</span></button>'
+    + items.map(function(it) {
+        return '<button class="mobile-nav-btn ' + (G.page === it.id ? 'active' : '') + '" onclick="loadPage(\'' + it.id + '\')"><span class="mobile-nav-icon">' + it.icon + '</span><span>' + it.label + '</span></button>';
+      }).join('')
     + '</div>';
 
   document.body.insertAdjacentHTML('beforeend', navHtml);
@@ -696,7 +718,14 @@ function loadPage(id, addHistory) {
   requestAnimationFrame(function() {
     body.style.animation = 'fadeUp .28s ease';
     var key = G.role + '_' + id;
-    var fn = PAGES[key] || PAGES['shared_' + id];
+    var fn = PAGES[key]
+      || PAGES['shared_' + id]
+      || PAGES[id]
+      || (id === 'announcements' ? PAGES['student_announcements'] : null)
+      || (id === 'courses' && G.role === 'faculty' ? PAGES['faculty_batches'] : null)
+      || (id === 'videos' && G.role === 'faculty' ? PAGES['faculty_content'] : null)
+      || (id === 'videos' && G.role === 'admin' ? PAGES['admin_media'] : null)
+      || PAGES['parent_' + id];
     body.innerHTML = fn ? fn() : '<div class="empty"><div class="empty-icon">🚧</div><p>Coming soon</p></div>';
     updateBackBtn();
     if (window.renderMobileBottomNav) window.renderMobileBottomNav();
@@ -2700,7 +2729,7 @@ window.saveCreatedTest = function() {
   window.mockTests.push(newTest);
   closeModal('modal-detail');
   toast('Test created and published!', '📝');
-  loadPage('faculty_tests');
+  loadPage('tests');
 };
 
 window.saveEditedTest = function(id) {
@@ -2739,7 +2768,7 @@ window.saveEditedTest = function(id) {
   
   closeModal('modal-detail');
   toast('Test updated successfully!', '✅');
-  loadPage('faculty_tests');
+  loadPage('tests');
 };
 
 function openTestResultsModal(title, attempts) {

@@ -102,7 +102,7 @@ window.saveCreatedTest = function() {
   window.mockTests.push(newTest);
   closeModal('modal-detail');
   toast('Test created and published!', '📝');
-  loadPage('faculty_tests');
+  loadPage('tests');
 };
 
 window.saveEditedTest = function(id) {
@@ -141,7 +141,7 @@ window.saveEditedTest = function(id) {
   
   closeModal('modal-detail');
   toast('Test updated successfully!', '✅');
-  loadPage('faculty_tests');
+  loadPage('tests');
 };
 
 function openTestResultsModal(title, attempts) {
